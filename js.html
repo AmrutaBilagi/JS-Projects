@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Java Script</title>
+    </head>
+    <body>
+        <button id="btn">Click me</button>
+        <p id="msg">message</p>
+        <script>
+            // console.log("Hello from js!");
+            let btn=document.getElementById("btn");
+            let msg=document.getElementById("msg");
+            btn.addEventListener("click",()=> { 
+                msg.textContent="you clicked button";});
+        </script>
+    </body>
+</html>

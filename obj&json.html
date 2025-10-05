@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Objects and Json</title>
+    </head>
+    <body>
+        <h2>Student lists</h2>
+        <ul id="studentList"></ul>
+        <script>
+            let students=[
+                {name:"abhishek",age:22},
+                {name:"Rahul",age:21},
+                {name:"sneha",age:22}
+        ];
+        let list=document.getElementById("studentList");
+        students.forEach(function(student){
+            let li=document.createElement("li");
+            li.textContent=student.name+"-Age"+student.age;
+            list.appendChild(li);
+
+          });
+        </script>
+    </body>
+</html>

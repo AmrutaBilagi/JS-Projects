@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>Localstorage example</h2>
+        <input type="text" id="name" placeholder="enter your name">
+        <button id="saveBtn">Save</button>
+         <button id="showBtn">Show Saved name</button>
+         <p id="output"></p>
+         <script>
+            const nameInput=document.getElementById("name");
+            const save=document.getElementById("saveBtn");
+             const show=document.getElementById("showBtn");
+             const output=document.getElementById("output");
+
+             save.addEventListener("click",()=>{
+                const name=nameInput.value;
+                localStorage.setItem("username",name);
+                nameInput.value="";
+                alert("name saved");
+             });
+             show.addEventListener("click",()=>{
+                const savedname=localStorage.getItem("username");
+                if(savedname){
+                    output.innerText="saved name:"+savedname;
+                }else{
+                    output.innerText="no name saved"
+                }
+             });
+
+         </script>
+    </body>
+</html>

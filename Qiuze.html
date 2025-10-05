@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .quiz-container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    #next-btn {
+      background: green;
+      display: none;
+    }
+    #result {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2 id="question">Question Text</h2>
+    <div id="answer-buttons"></div>
+    <button id="next-btn" class="btn">Next</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Inside which HTML element do we put JavaScript?",
+        answers: [
+          { text: "<javascript>", correct: false },
+          { text: "<script>", correct: true },
+          { text: "<js>", correct: false },
+          { text: "<scripting>", correct: false }
+        ]
+      },
+      {
+        question: "How do you write 'Hello World' in an alert box?",
+        answers: [
+          { text: "msg('Hello World');", correct: false },
+          { text: "alert('Hello World');", correct: true },
+          { text: "msgBox('Hello World');", correct: false },
+          { text: "alertBox('Hello World');", correct: false }
+        ]
+      },
+      {
+        question: "Which operator is used to assign a value to a variable?",
+        answers: [
+          { text: "-", correct: false },
+          { text: "x", correct: false },
+          { text: "=", correct: true },
+          { text: "*", correct: false }
+        ]
+      },
+      {
+        question: "How do you create a function in JavaScript?",
+        answers: [
+          { text: "function myFunction()", correct: true },
+          { text: "def myFunction()", correct: false },
+          { text: "create myFunction()", correct: false },
+          { text: "function:myFunction()", correct: false }
+        ]
+      },
+      {
+        question: "How do you call a function named myFunction?",
+        answers: [
+          { text: "call myFunction()", correct: false },
+          { text: "myFunction()", correct: true },
+          { text: "call function myFunction()", correct: false },
+          { text: "execute myFunction", correct: false }
+        ]
+      },
+      {
+        question: "How do you write an IF statement in JavaScript?",
+        answers: [
+          { text: "if i = 5 then", correct: false },
+          { text: "if i == 5 then", correct: false },
+          { text: "if (i == 5)", correct: true },
+          { text: "if i = 5", correct: false }
+        ]
+      },
+      {
+        question: "How do you write a FOR loop in JavaScript?",
+        answers: [
+          { text: "for i = 1 to 5", correct: false },
+          { text: "for (i = 0; i <= 5; i++)", correct: true },
+          { text: "loop from i=0 to 5", correct: false },
+          { text: "for (i <= 5; i++)", correct: false }
+        ]
+      },
+      {
+        question: "Which event occurs when the user clicks on an HTML element?",
+        answers: [
+          { text: "onmouseover", correct: false },
+          { text: "onmouseclick", correct: false },
+          { text: "onclick", correct: true },
+          { text: "onchange", correct: false }
+        ]
+      },
+      {
+        question: "How do you declare a JavaScript variable?",
+        answers: [
+          { text: "let carName;", correct: true },
+          { text: "variable carName;", correct: false },
+          { text: "v carName;", correct: false },
+          { text: "carName variable;", correct: false }
+        ]
+      },
+      {
+        question: "Which symbol is used for comments in JavaScript?",
+        answers: [
+          { text: "//", correct: true },
+          { text: "/* */", correct: false },
+          { text: "<!-- -->", correct: false },
+          { text: "#", correct: false }
+        ]
+      },
+      {
+        question: "How can you add a comment with multiple lines?",
+        answers: [
+          { text: "/* comment */", correct: true },
+          { text: "// comment //", correct: false },
+          { text: "<!-- comment -->", correct: false },
+          { text: "** comment **", correct: false }
+        ]
+      },
+      {
+        question: "Which method converts JSON data to a JavaScript object?",
+        answers: [
+          { text: "JSON.toObject()", correct: false },
+          { text: "JSON.parse()", correct: true },
+          { text: "JSON.stringify()", correct: false },
+          { text: "parse.JSON()", correct: false }
+        ]
+      },
+      {
+        question: "Which method converts a JavaScript object to JSON?",
+        answers: [
+          { text: "JSON.toObject()", correct: false },
+          { text: "JSON.parse()", correct: false },
+          { text: "JSON.stringify()", correct: true },
+          { text: "toJSON()", correct: false }
+        ]
+      },
+      {
+        question: "What is the correct way to write a JavaScript array?",
+        answers: [
+          { text: "let colors = (red, green, blue)", correct: false },
+          { text: "let colors = [red, green, blue]", correct: false },
+          { text: "let colors = ['red', 'green', 'blue']", correct: true },
+          { text: "let colors = 'red', 'green', 'blue'", correct: false }
+        ]
+      },
+      {
+        question: "Which keyword is used to define a constant in JavaScript?",
+        answers: [
+          { text: "let", correct: false },
+          { text: "const", correct: true },
+          { text: "var", correct: false },
+          { text: "define", correct: false }
+        ]
+      },
+      {
+        question: "What will typeof NaN return?",
+        answers: [
+          { text: "number", correct: true },
+          { text: "NaN", correct: false },
+          { text: "undefined", correct: false },
+          { text: "string", correct: false }
+        ]
+      },
+      {
+        question: "How do you write a switch statement in JavaScript?",
+        answers: [
+          { text: "switch (x) { case 1: break; }", correct: true },
+          { text: "switch x { case 1: break; }", correct: false },
+          { text: "switch { case x=1; }", correct: false },
+          { text: "switch: x { case 1; }", correct: false }
+        ]
+      },
+      {
+        question: "Which operator is used to compare both value and type?",
+        answers: [
+          { text: "=", correct: false },
+          { text: "==", correct: false },
+          { text: "===", correct: true },
+          { text: "!=", correct: false }
+        ]
+      },
+      {
+        question: "Which function is used to print something in the console?",
+        answers: [
+          { text: "print()", correct: false },
+          { text: "console.log()", correct: true },
+          { text: "log.console()", correct: false },
+          { text: "echo()", correct: false }
+        ]
+      },
+      {
+        question: "Which built-in method returns the length of a string?",
+        answers: [
+          { text: "length()", correct: false },
+          { text: "size()", correct: false },
+          { text: "len", correct: false },
+          { text: "length", correct: true }
+        ]
+      },
+      {
+        question: "What does HTML stand for?",
+        answers: [
+          { text: "Hyper Text Markup Language", correct: true },
+          { text: "Home Tool Markup Language", correct: false },
+          { text: "Hyperlinks and Text Markup Language", correct: false },
+          { text: "Hyper Tool Markup Language", correct: false }
+        ]
+      },
+      {
+        question: "Which tag is used to create a hyperlink in HTML?",
+        answers: [
+          { text: "<a>", correct: true },
+          { text: "<link>", correct: false },
+          { text: "<href>", correct: false },
+          { text: "<hyperlink>", correct: false }
+        ]
+      },
+      {
+        question: "Which HTML tag is used to display an image?",
+        answers: [
+          { text: "<img>", correct: true },
+          { text: "<image>", correct: false },
+          { text: "<src>", correct: false },
+          { text: "<pic>", correct: false }
+        ]
+      },
+      {
+        question: "What is the correct HTML for adding a background color?",
+        answers: [
+          { text: "<body style='background-color:yellow;'>", correct: true },
+          { text: "<background>yellow</background>", correct: false },
+          { text: "<body bg='yellow'>", correct: false },
+          { text: "<bgcolor>yellow</bgcolor>", correct: false }
+        ]
+      },
+      {
+        question: "Which tag is used to define a table row?",
+        answers: [
+          { text: "<tr>", correct: true },
+          { text: "<td>", correct: false },
+          { text: "<th>", correct: false },
+          { text: "<row>", correct: false }
+        ]
+      },
+      {
+        question: "What does CSS stand for?",
+        answers: [
+          { text: "Cascading Style Sheets", correct: true },
+          { text: "Colorful Style Sheets", correct: false },
+          { text: "Computer Style Sheets", correct: false },
+          { text: "Creative Style Sheets", correct: false }
+        ]
+      },
+      {
+        question: "Which property is used to change the background color?",
+        answers: [
+          { text: "background-color", correct: true },
+          { text: "color-background", correct: false },
+          { text: "bgcolor", correct: false },
+          { text: "background", correct: false }
+        ]
+      },
+      {
+        question: "How do you select an element with id 'demo' in CSS?",
+        answers: [
+          { text: "#demo", correct: true },
+          { text: ".demo", correct: false },
+          { text: "demo", correct: false },
+          { text: "*demo", correct: false }
+        ]
+      },
+      {
+        question: "Which CSS property controls the text size?",
+        answers: [
+          { text: "font-size", correct: true },
+          { text: "text-size", correct: false },
+          { text: "font-style", correct: false },
+          { text: "text-style", correct: false }
+        ]
+      },
+      {
+        question: "How do you make text bold in CSS?",
+        answers: [
+          { text: "font-weight: bold;", correct: true },
+          { text: "font-style: bold;", correct: false },
+          { text: "text-weight: bold;", correct: false },
+          { text: "bold: true;", correct: false }
+        ]
+      },
+      {
+        question: "Which is the correct CSS syntax to make all <p> elements red?",
+        answers: [
+          { text: "p { color: red; }", correct: true },
+          { text: "p = red;", correct: false },
+          { text: "p: color = red;", correct: false },
+          { text: "p { text-color: red; }", correct: false }
+        ]
+      },
+      {
+        question: "How do you add a comment in CSS?",
+        answers: [
+          { text: "/* this is a comment */", correct: true },
+          { text: "// this is a comment", correct: false },
+          { text: "<!-- this is a comment -->", correct: false },
+          { text: "# this is a comment", correct: false }
+        ]
+      },
+      {
+        question: "Which property is used to change the font of an element?",
+        answers: [
+          { text: "font-family", correct: true },
+          { text: "font-style", correct: false },
+          { text: "font-weight", correct: false },
+          { text: "font-type", correct: false }
+        ]
+      },
+      {
+        question: "How do you select all elements with class 'test'?",
+        answers: [
+          { text: ".test", correct: true },
+          { text: "#test", correct: false },
+          { text: "test", correct: false },
+          { text: "*test", correct: false }
+        ]
+      },
+      {
+        question: "Which property is used to change the left margin of an element?",
+        answers: [
+          { text: "margin-left", correct: true },
+          { text: "padding-left", correct: false },
+          { text: "left-margin", correct: false },
+          { text: "margin", correct: false }
+        ]
+      },
+      {
+        question: "Which HTML tag is used to define an unordered list?",
+        answers: [
+          { text: "<ul>", correct: true },
+          { text: "<ol>", correct: false },
+          { text: "<li>", correct: false },
+          { text: "<list>", correct: false }
+        ]
+      },
+      {
+        question: "Which HTML attribute specifies an alternate text for an image?",
+        answers: [
+          { text: "alt", correct: true },
+          { text: "title", correct: false },
+          { text: "src", correct: false },
+          { text: "longdesc", correct: false }
+        ]
+      },
+      {
+        question: "Which CSS property is used to change the text color of an element?",
+        answers: [
+          { text: "color", correct: true },
+          { text: "text-color", correct: false },
+          { text: "font-color", correct: false },
+          { text: "fgcolor", correct: false }
+        ]
+      },
+      {
+        question: "How do you write 'Hello World' in an alert box in JavaScript?",
+        answers: [
+          { text: "alert('Hello World');", correct: true },
+          { text: "msg('Hello World');", correct: false },
+          { text: "alertBox('Hello World');", correct: false },
+          { text: "console.log('Hello World');", correct: false }
+        ]
+      },
+      {
+        question: "Which HTML tag is used to define a list item?",
+        answers: [
+          { text: "<li>", correct: true },
+          { text: "<ul>", correct: false },
+          { text: "<ol>", correct: false },
+          { text: "<item>", correct: false }
+        ]
+      },
+      {
+        question: "Which CSS property is used to set the height of an element?",
+        answers: [
+          { text: "height", correct: true },
+          { text: "min-height", correct: false },
+          { text: "max-height", correct: false },
+          { text: "size-height", correct: false }
+        ]
+      },
+      {
+        question: "Which HTML tag is used to define emphasized text?",
+        answers: [
+          { text: "<em>", correct: true },
+          { text: "<i>", correct: false },
+          { text: "<strong>", correct: false },
+          { text: "<b>", correct: false }
+        ]
+      },
+      {
+        question: "Which CSS property is used to set the spacing between letters?",
+        answers: [
+          { text: "letter-spacing", correct: true },
+          { text: "word-spacing", correct: false },
+          { text: "line-spacing", correct: false },
+          { text: "spacing", correct: false }
+        ]
+      },
+      {
+        question: "Which HTML tag is used to define a division or a section?",
+        answers: [
+          { text: "<div>", correct: true },
+          { text: "<section>", correct: false },
+          { text: "<span>", correct: false },
+          { text: "<article>", correct: false }
+        ]
+      },
+      {
+        question: "Which CSS property is used to set the space between lines?",
+        answers: [
+          { text: "line-height", correct: true },
+          { text: "line-spacing", correct: false },
+          { text: "spacing", correct: false },
+          { text: "height", correct: false }
+        ]
+      }
+    ];
+
+    const questionElement = document.getElementById("question");
+    const answerButtons = document.getElementById("answer-buttons");
+    const nextButton = document.getElementById("next-btn");
+    const resultElement = document.getElementById("result");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      nextButton.innerText = "Next";
+      resultElement.innerText = "";
+      showQuestion();
+    }
+
+    // Shuffle answers so correct answer is not always first
+    function shuffleAnswers(answers) {
+      for (let i = answers.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [answers[i], answers[j]] = [answers[j], answers[i]];
+      }
+      return answers;
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = questions[currentQuestionIndex];
+      questionElement.innerText = currentQuestion.question;
+
+      // Shuffle the answers before displaying
+      const shuffledAnswers = shuffleAnswers([...currentQuestion.answers]);
+      shuffledAnswers.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerText = answer.text;
+        button.classList.add("btn");
+        if (answer.correct) {
+          button.dataset.correct = answer.correct;
+        }
+        button.addEventListener("click", selectAnswer);
+        answerButtons.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextButton.style.display = "none";
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(e) {
+      const selectedBtn = e.target;
+      const isCorrect = selectedBtn.dataset.correct === "true";
+      if (isCorrect) {
+        selectedBtn.style.background = "green";
+        score++;
+      } else {
+        selectedBtn.style.background = "red";
+      }
+      Array.from(answerButtons.children).forEach(button => {
+        if (button.dataset.correct === "true") {
+          button.style.background = "green";
+        }
+        button.disabled = true;
+      });
+      nextButton.style.display = "block";
+    }
+
+    function showScore() {
+      resetState();
+      questionElement.innerText = `You scored ${score} out of ${questions.length}! `;
+      nextButton.innerText = "Play Again";
+      nextButton.style.display = "block";
+    }
+
+    function handleNextButton() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentQuestionIndex < questions.length) {
+        handleNextButton();
+      } else {
+        startQuiz();
+      }
+    });
+
+    startQuiz();
+  </script>
+</body>
+</html>

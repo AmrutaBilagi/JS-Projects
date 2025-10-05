@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>Object Updated Example</title>
+    </head>
+    <body>
+        <h2>JavaScript obkect update and add example</h2>
+        <pre id="output"></pre>
+        <script>
+            let person={
+                name:"amruta",
+                age:22
+
+            };
+            person.age=53;
+            person.city="Bangalore";
+            document.getElementById("output").textContent=JSON.stringify(person,null,2);
+            console.log(person);
+        </script>
+    </body>
+</html>

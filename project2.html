@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day 2 Practice - Variables, Data Types & Operators</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.6; }
+    h2 { color: darkblue; margin-top: 2rem; }
+    input, button {
+      padding: 8px; margin: 5px; font-size: 14px;
+    }
+    button { cursor: pointer; }
+    .output {
+      margin-top: 10px; padding: 10px; border: 1px solid #ddd; background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Day 2 Practice - Variables, Data Types & Operators</h1>
+
+  <!-- Task 1 -->
+  <h2>Task 1 – Display Your Info</h2>
+  <div class="output" id="info"></div>
+
+  <!-- Task 2 -->
+  <h2>Task 2 – Simple Calculator</h2>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+  <button onclick="calculate()">Calculate</button>
+  <div class="output" id="calcResult"></div>
+
+  <!-- Task 3 -->
+  <h2>Task 3 – Temperature Converter</h2>
+  <input type="number" id="celsius" placeholder="Enter Celsius">
+  <button onclick="convertTemp()">Convert</button>
+  <div class="output" id="tempResult"></div>
+
+  <!-- Task 4 -->
+  <h2>Task 4 – Even or Odd</h2>
+  <input type="number" id="evenOddNum" placeholder="Enter a number">
+  <button onclick="checkEvenOdd()">Check</button>
+  <div class="output" id="evenOddResult"></div>
+
+  <!-- Task 5 -->
+  <h2>Task 5 – Swap Two Numbers</h2>
+  <input type="number" id="swapA" placeholder="Enter A">
+  <input type="number" id="swapB" placeholder="Enter B">
+  <button onclick="swapNumbers()">Swap</button>
+  <div class="output" id="swapResult"></div>
+
+  <!-- Extra Challenge -->
+  <h2> Extra Challenge – Marks Calculator</h2>
+  <input type="number" id="sub1" placeholder="Subject 1">
+  <input type="number" id="sub2" placeholder="Subject 2">
+  <input type="number" id="sub3" placeholder="Subject 3">
+  <button onclick="calculateMarks()">Calculate Marks</button>
+  <div class="output" id="marksResult"></div>
+  <script>
+    // Task 1
+    let name = "Abhishek";
+    let age = 23;
+    let favColor = "Blue";
+    document.getElementById("info").innerText = 
+      `My name is ${name}. I am ${age} years old. My favorite color is ${favColor}.`;
+
+    // Task 2
+    function calculate() {
+      let n1 = Number(document.getElementById("num1").value);
+      let n2 = Number(document.getElementById("num2").value);
+
+      let add = n1 + n2;
+      let sub = n1 - n2;
+      let mul = n1 * n2;
+      let div = (n2 !== 0) ? (n1 / n2) : "Infinity (cannot divide by 0)";
+
+      document.getElementById("calcResult").innerHTML =
+       ` Addition: ${add}<br> Subtraction: ${sub}<br> Multiplication: ${mul}<br> Division: ${div}`;
+    }
+
+    // Task 3
+    function convertTemp() {
+      let c = Number(document.getElementById("celsius").value);
+      let f = (c * 9/5) + 32;
+      document.getElementById("tempResult").innerText = `${c}°C = ${f.toFixed(2)}°F`;
+    }
+
+    // Task 4
+    function checkEvenOdd() {
+      let num = Number(document.getElementById("evenOddNum").value);
+      let result = (num % 2 === 0) ? "Even" : "Odd";
+      document.getElementById("evenOddResult").innerText =` ${num} is ${result}`;
+    }
+
+    // Task 5
+    function swapNumbers() {
+      let a = Number(document.getElementById("swapA").value);
+      let b = Number(document.getElementById("swapB").value);
+
+      let before =` Before Swap: A = ${a}, B = ${b}`;
+      [a, b] = [b, a]; // swapping
+      let after = `After Swap: A = ${a}, B = ${b}`;
+
+      document.getElementById("swapResult").innerHTML = before + "<br>" + after;
+    }
+
+    // Extra Challenge
+    function calculateMarks() {
+      let m1 = Number(document.getElementById("sub1").value);
+      let m2 = Number(document.getElementById("sub2").value);
+      let m3 = Number(document.getElementById("sub3").value);
+
+      let total = m1 + m2 + m3;
+      let average = total / 3;
+      let percentage = (total / 300) * 100;
+
+      document.getElementById("marksResult").innerHTML =
+        `Total = ${total}<br> Average = ${average.toFixed(2)}<br> Percentage = ${percentage.toFixed(2)}%`;
+    }
+  </script>
+
+</body>
+</html>

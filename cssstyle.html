@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <p id="myPara">change my style</p>
+        <button id="styleBtn">change color</button>
+        <script>
+            const para=document.getElementById("myPara");
+            const styleBtn=document.getElementById("styleBtn");
+            styleBtn.addEventListener("click",function(){
+                para.style.color="blue";
+                para.style.fontSize="24px";
+                para.style.backgroundColor="lightblue";
+            });
+        </script>
+    </body>
+</html>

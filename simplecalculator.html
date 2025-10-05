@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Day-2 JS</title>
+        <style>
+            body{
+                margin: 2em;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+            }
+            input,button{
+                padding: 8px;
+                margin: 5px;
+            }
+            .box{
+                margin-top: 10px;
+                font-size: 18px;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Day2:Simple calculator</h1>
+        <input type="number" id="a" placeholder="enter Number A">
+        <input type="number" id="b" placeholder="enter Number B"><br>
+
+        <button onclick="add()">Add</button>
+        <button onclick="sub()">substract</button>
+        <button onclick="mul()">multiplication</button>
+        <button onclick="div()">Division</button>
+        <div class="box" id="result">Result will display here</div>
+
+        <script>
+            function getValue(){
+                return{
+                    a:Number(document.getElementById("a").value),
+                    b:Number(document.getElementById("b").value)
+                };
+            }
+            function add(){
+                let{a,b}=getValue();
+                document.getElementById("result").textContent=`${a}+${b}=${a+b}`;
+            }
+            function sub(){
+                let{a,b}=getValue();
+                document.getElementById("result").textContent=`${a}-${b}=${a-b}`;
+            }
+            function mul(){
+                let{a,b}=getValue();
+                document.getElementById("result").textContent=`${a}*${b}=${a*b}`;
+            }
+            function div(){
+                let{a,b}=getValue();
+                if(b==0){
+                document.getElementById("result").textContent=`can not divide by 0`;
+                }
+                else{
+                    document.getElementById("result").textContent=`${a}/${b}=${a/b}`;
+                }
+            }
+        </script>
+
+    </body>
+</html>

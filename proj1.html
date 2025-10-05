@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Project1</title>
+        <style>
+            body{
+                font-family: 'Times New Roman', Times, serif;
+                margin: 2rem;
+            }
+            button{
+                padding: 10px 20px;
+                font-size: 16px;
+                cursor: pointer;
+                color: rgb(64, 255, 0);
+                border: 2px solid black;
+                border-radius: 30px;
+            }
+            #output{
+                margin-top: 20px;
+                font-size: 16px;
+                color:blue;
+
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Day1: js</h1>
+        <button id="btn">Say hello</button>
+        <div id="output">click the button</div>
+        <script>
+            const name = "Amruta";
+            let luckynum = 8;
+
+            const output=document.getElementById("output");
+            const btnn=document.getElementById("btn");
+
+            btn.addEventListener("click",()=>{
+                console.log("button clicked");
+                output.textContent = `Hello ${name}, your lucky number is ${luckynum}`;
+            });
+        </script>
+    </body>
+</html>

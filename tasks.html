@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>practice tasks</title>
+        <style>
+            body{
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 2rem;
+                line-height: 1.6;
+
+            }
+            button{
+                padding: 8px;
+                margin: 5px;
+                cursor: pointer;
+            }
+            input{
+                padding:6px ;
+                border: 1px solid black;
+            }
+            .box{
+                margin-top: 15px;
+                border: 1px solid black;
+                border-radius: 6px;
+                min-height: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>practice tasks</h1>
+        <h2>Task1-change text</h2>
+        <p id="task1Text">this is original text</p>
+        <button onclick="changetext()">change text</button>
+
+        <h2>task2-change background clr</h2>
+        <button onclick="changebackclr()">change background color</button>
+
+        <h2>task3-greet with ur name</h2>
+        <input type="text" id="nameInput" placeholder="Enter ur name" >
+        <button onclick="greet()">greet me</button>
+        <div class="box" id="greetbox"></div>
+
+        <h2>task4-lucky number</h2>
+        <button onclick="showlucky()">show lucky number</button>
+        <div class="box" id="luckybox"></div>
+
+        <h2>task5-two buttons</h2>
+        <button onclick="showmsg()">show msg</button>
+         <button onclick="clearmsg()">clear msg</button>
+         <div class="box" id="messagebox"></div>
+
+         <h2>extra challenge-show date and time</h2>
+         <button onclick="showdatetime()">show date and time</button>
+         <div class="box" id="datebox"></div>
+         <script>
+            function changetext(){
+                document.getElementById("task1Text").textContent=`text changed using js`;
+            }
+            function changebackclr(){
+                document.body.style.backgroundColor="pink";
+            }
+            function greet(){
+                const name=document.getElementById("nameInput").value;
+                document.getElementById("greetbox").textContent=`hello ${name} welcome to js`;
+            }
+            const lucky=7;
+            function showlucky(){
+                document.getElementById("luckybox").textContent=`ur lucky num is ${lucky}`;
+            }
+            function showmsg(){
+                document.getElementById("messagebox").textContent=`js is fun`;
+            }
+            function clearmsg(){
+                document.getElementById("messagebox").textContent=``;
+            }
+            function showdatetime(){
+                const now=new Date().toLocaleString();
+                document.getElementById("datebox").textContent=`current date and time:${now}`;
+            }
+
+         </script>
+
+    </body>
+</html>

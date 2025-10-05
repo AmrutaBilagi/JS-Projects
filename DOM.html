@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Day4</title>
+    </head>
+    <body>
+        <button id="addBtn">Add Paragraph</button>
+        <div id="container"></div>
+        <script>
+            const btn=document.getElementById("addBtn");
+            const container=document.getElementById("container");
+            btn.addEventListener("click",function(){
+                let p=document.createElement("p");
+                p.textContent="This is a pragraph";
+                container.appendChild(p);
+            });
+        </script>
+    </body>
+</html>
